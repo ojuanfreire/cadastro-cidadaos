@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+
+# Banco de dados local
+data/
+*.db
+
+# Ambiente e logs
+.env
+*.log

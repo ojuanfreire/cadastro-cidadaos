@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro de Cidadãos</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>Cadastro de Cidadãos</h1>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="card" aria-labelledby="register-title">
+        <h2 id="register-title">Novo cadastro</h2>
+
+        <form id="register-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Nome completo</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Ex.: Maria da Silva"
+              maxlength="120"
+              required
+              aria-describedby="name-error"
+            />
+            <p id="name-error" class="field__error" data-error-for="name"></p>
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF</label>
+            <input
+              id="cpf"
+              name="cpf"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              required
+              aria-describedby="cpf-error"
+            />
+            <p id="cpf-error" class="field__error" data-error-for="cpf"></p>
+          </div>
+
+          <p class="form__error" data-error-for="form"></p>
+          <button type="submit" class="button">Cadastrar</button>
+        </form>
+
+        <div id="register-result" class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="search-title">
+        <h2 id="search-title">Consultar cidadão</h2>
+
+        <form id="search-form" class="form" role="search" novalidate>
+          <div class="field">
+            <label for="q">Nome ou CPF</label>
+            <div class="search-row">
+              <input
+                id="q"
+                name="q"
+                type="search"
+                autocomplete="off"
+                placeholder="Ex.: Maria ou 529.982.247-25"
+                required
+                aria-describedby="q-error"
+              />
+              <button type="submit" class="button">Pesquisar</button>
+            </div>
+            <p id="q-error" class="field__error" data-error-for="q"></p>
+          </div>
+
+          <p class="form__error" data-error-for="form"></p>
+        </form>
+
+        <div id="search-results" class="result" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="citizen-template">
+      <div class="citizen">
+        <dl>
+          <div>
+            <dt>Nome</dt>
+            <dd data-citizen-name></dd>
+          </div>
+          <div>
+            <dt>CPF</dt>
+            <dd class="citizen__cpf" data-citizen-cpf></dd>
+          </div>
+        </dl>
+      </div>
+    </template>
+  </body>
+</html>
